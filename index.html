@@ -7,74 +7,86 @@
 <meta name="description" content="Online resume and portfolio of Sean Ferneil G. Ricaza, BS Information Technology graduate from Cebu.">
 <style>
   :root{
-    --bg:#ffffff; --surface:#f5f0ff; --card:#ffffff; --text:#2a1f3d; --muted:#6b5e82;
-    --primary:#5b2a9e; --primary-dark:#3d1a73; --accent:#8e5bd6; --tag:#ece2fb; --border:#e3d8f4;
-  }
-  body.dark{
-    --bg:#150f22; --surface:#1e1530; --card:#241a3a; --text:#f1eafc; --muted:#b9a9d6;
-    --primary:#a97be8; --primary-dark:#2a1650; --accent:#c4a2f5; --tag:#3a2a5c; --border:#3a2d58;
+    --bg:#0d0716; --bg2:#150c24; --card:#1a1030; --border:#2f1f52;
+    --text:#f2ecfc; --muted:#b3a4d1; --p1:#9d5cff; --p2:#c58bff; --p3:#6a2fd6; --glow:rgba(157,92,255,.35);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;
+    background-image:radial-gradient(circle at 15% 0%,rgba(106,47,214,.28),transparent 45%),radial-gradient(circle at 90% 30%,rgba(157,92,255,.14),transparent 40%);
+    background-attachment:fixed}
   a{color:inherit}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
 
   /* Navigation */
-  header{background:var(--primary-dark);color:#fff;position:sticky;top:0;z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:960px;margin:0 auto;gap:12px;flex-wrap:wrap}
-  .brand{font-weight:bold;letter-spacing:.5px;text-transform:uppercase;font-size:15px}
-  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap;align-items:center}
-  nav a{text-decoration:none;font-size:14px;opacity:.9}
-  nav a:hover,nav a:focus{opacity:1;text-decoration:underline}
-  #theme{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
+  header{position:sticky;top:0;z-index:20;background:rgba(13,7,22,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:0 auto;padding:14px 22px;flex-wrap:wrap;gap:10px}
+  .brand{font-weight:bold;letter-spacing:1px;font-size:15px;color:var(--p2)}
+  nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+  nav a{display:block;text-decoration:none;font-size:14px;color:var(--muted);padding:6px 12px;border-radius:20px;transition:.2s}
+  nav a:hover,nav a:focus{color:#fff;background:var(--card);box-shadow:0 0 0 1px var(--border)}
 
   /* Hero */
-  .hero{background:linear-gradient(135deg,var(--surface),var(--tag));padding:64px 0}
-  .hero small{letter-spacing:2px;color:var(--muted);font-size:13px}
-  .hero h1{font-size:40px;color:var(--primary);margin:4px 0}
-  .hero h2{font-size:20px;font-weight:normal;color:var(--muted);margin-bottom:12px}
-  .hero p{max-width:600px;margin-bottom:22px}
-  .btn{display:inline-block;background:var(--primary);color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:15px}
-  body.dark .btn{color:#150f22}
-  .btn:hover,.btn:focus{background:var(--accent)}
-  .btn.ghost{background:transparent;border:2px solid var(--primary);color:var(--primary);margin-left:8px}
-  body.dark .btn.ghost{color:var(--primary)}
+  .hero{padding:90px 0 70px;text-align:center}
+  .hello{display:inline-block;border:1px solid var(--border);background:var(--card);color:var(--p2);padding:6px 16px;border-radius:30px;font-size:13px;letter-spacing:2px}
+  .hero h1{font-size:clamp(34px,7vw,60px);line-height:1.1;margin:22px 0 10px;
+    background:linear-gradient(90deg,#fff,var(--p2) 55%,var(--p1));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h2{font-size:clamp(17px,3vw,22px);font-weight:normal;color:var(--p2);margin-bottom:16px}
+  .hero p{max-width:580px;margin:0 auto 30px;color:var(--muted)}
+  .btn{display:inline-block;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 26px;border-radius:10px;margin:5px;transition:.2s}
+  .btn.primary{background:linear-gradient(135deg,var(--p1),var(--p3));color:#fff;box-shadow:0 0 24px var(--glow)}
+  .btn.primary:hover,.btn.primary:focus{transform:translateY(-2px);box-shadow:0 0 34px rgba(157,92,255,.6)}
+  .btn.ghost{border:1px solid var(--p1);color:var(--p2)}
+  .btn.ghost:hover,.btn.ghost:focus{background:var(--card)}
 
-  section{padding:44px 0;border-bottom:1px solid var(--border)}
-  section h3{font-size:22px;color:var(--primary);margin-bottom:14px}
+  section{padding:56px 0}
+  .title{font-size:26px;margin-bottom:24px;display:flex;align-items:center;gap:14px}
+  .title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+  .title span{color:var(--p1)}
 
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{background:var(--tag);padding:6px 14px;border-radius:6px;font-size:14px}
-  .sub{margin:14px 0 8px;font-size:15px;color:var(--muted);font-weight:bold}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px}
+  .panel p{color:var(--muted)}
 
-  .edu{border-left:3px solid var(--accent);padding-left:14px;margin-bottom:14px}
-  .edu strong{display:block}
-  .edu span{color:var(--muted);font-size:14px}
+  /* Timeline */
+  .timeline{border-left:2px solid var(--border);margin-left:6px}
+  .item{position:relative;padding:0 0 22px 24px}
+  .item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--p1);box-shadow:0 0 10px var(--p1)}
+  .item strong{display:block;font-size:17px}
+  .item span{color:var(--muted);font-size:14px}
 
-  /* Project cards */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-  .card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(91,42,158,.18)}
-  .thumb{background:var(--tag);padding:14px;aspect-ratio:16/10;position:relative}
+  .group{margin-bottom:20px}
+  .group h4{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{background:var(--bg2);border:1px solid var(--border);padding:7px 16px;border-radius:30px;font-size:14px;transition:.2s}
+  .tag:hover{border-color:var(--p1);box-shadow:0 0 12px var(--glow)}
+  .tag.main{border-color:var(--p1);color:var(--p2)}
+
+  /* Projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.25s}
+  .card:hover{transform:translateY(-6px);border-color:var(--p1);box-shadow:0 12px 34px var(--glow)}
+  .thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#2a1552,#12081f);padding:18px}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .mock{background:var(--card);border:1px solid var(--border);border-radius:8px;height:100%;padding:8px}
-  .mock i{display:block;height:8px;border-radius:4px;background:var(--primary);margin-bottom:8px}
-  .mock b{display:block;height:6px;border-radius:3px;background:var(--border);margin-bottom:6px}
-  .card .info{padding:14px}
-  .card h4{font-size:17px;margin-bottom:4px}
-  .card p{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .mock{height:100%;border:1px solid var(--border);border-radius:10px;background:rgba(13,7,22,.7);padding:10px}
+  .mock i{display:block;height:9px;width:45%;border-radius:5px;background:var(--p1);margin-bottom:10px}
+  .mock b{display:block;height:6px;border-radius:3px;background:var(--border);margin-bottom:8px}
+  .mock b:nth-child(3){width:80%}.mock b:nth-child(4){width:60%}
+  .info{padding:18px 20px 22px}
+  .num{font-size:12px;color:var(--p1);letter-spacing:2px;font-weight:bold}
+  .info h4{font-size:19px;margin:4px 0 6px}
+  .info p{font-size:14px;color:var(--muted);margin-bottom:14px}
 
-  .contact a{color:var(--primary);font-weight:bold}
-  footer{background:var(--primary-dark);color:#fff;text-align:center;padding:16px;font-size:14px}
-  @media(max-width:560px){.hero h1{font-size:30px}.btn.ghost{margin:10px 0 0 0}}
+  .contact{text-align:center}
+  .contact a.mail{display:inline-block;margin-top:8px;font-size:18px;color:var(--p2);font-weight:bold;text-decoration:none;border-bottom:2px solid var(--p1)}
+  footer{text-align:center;padding:26px;color:var(--muted);font-size:14px;border-top:1px solid var(--border);background:rgba(13,7,22,.8)}
+  @media(max-width:560px){.hero{padding:60px 0 40px}nav a{padding:5px 9px;font-size:13px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="nav">
-    <span class="brand">Sean Ferneil Ricaza</span>
+    <span class="brand">SEAN RICAZA</span>
     <nav aria-label="Main navigation">
       <ul>
         <li><a href="#home">Home</a></li>
@@ -83,74 +95,79 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button id="theme" type="button" aria-label="Toggle dark mode">Dark mode</button></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="hero" id="home">
-    <div class="wrap">
-      <small>HELLO, I AM</small>
-      <h1>Sean Ferneil G. Ricaza</h1>
-      <h2>Aspiring Junior Web and Mobile App Developer</h2>
-      <p>BS Information Technology graduate (with honor) from Cebu, interested in building user-friendly web and mobile applications.</p>
-      <a class="btn" href="Ricaza_SeanFerneil_Resume.pdf" download>Download Resume</a>
-      <a class="btn ghost" href="#projects">View Projects</a>
-    </div>
-  </div>
+  <div class="hero" id="home"><div class="wrap">
+    <span class="hello">HELLO, I AM</span>
+    <h1>Sean Ferneil G. Ricaza</h1>
+    <h2>Aspiring Junior Web and Mobile App Developer</h2>
+    <p>BS Information Technology graduate (with honor) from Cebu, interested in building user-friendly web and mobile applications.</p>
+    <a class="btn primary" href="Ricaza_SeanFerneil_Resume.pdf" download>Download Resume</a>
+    <a class="btn ghost" href="#projects">View Projects</a>
+  </div></div>
 
   <section id="about"><div class="wrap">
-    <h3>About Me</h3>
-    <p>I am a Bachelor of Science in Information Technology graduate of the University of Cebu Lapu-Lapu and Mandaue (2025, with honor). I have foundational skills in HTML, CSS, JavaScript, and Java. I pay attention to quality, think critically about problems, and manage my time well. I am looking for a junior developer role where I can learn, contribute, and grow.</p>
+    <h3 class="title"><span>01</span> About Me</h3>
+    <div class="panel"><p>I am a Bachelor of Science in Information Technology graduate of the University of Cebu Lapu-Lapu and Mandaue (2025, with honor). I have foundational skills in HTML, CSS, JavaScript, and Java. I pay attention to quality, think critically about problems, and manage my time well. I am looking for a junior developer role where I can learn, contribute, and grow.</p></div>
   </div></section>
 
   <section id="education"><div class="wrap">
-    <h3>Education</h3>
-    <div class="edu"><strong>Bachelor of Science in Information Technology</strong><span>University of Cebu Lapu-Lapu and Mandaue | Graduated 2025 | With Honor</span></div>
-    <div class="edu"><strong>Secondary Education</strong><span>Pagsabungan National High School | Graduated 2023 | With Honor</span></div>
-    <div class="edu"><strong>Elementary Education</strong><span>Tabok II Elementary School | Graduated 2019 | Conduct Awardee</span></div>
+    <h3 class="title"><span>02</span> Education</h3>
+    <div class="timeline">
+      <div class="item"><strong>Bachelor of Science in Information Technology</strong><span>University of Cebu Lapu-Lapu and Mandaue | Graduated 2025 | With Honor</span></div>
+      <div class="item"><strong>Secondary Education</strong><span>Pagsabungan National High School | Graduated 2023 | With Honor</span></div>
+      <div class="item"><strong>Elementary Education</strong><span>Tabok II Elementary School | Graduated 2019 | Conduct Awardee</span></div>
+    </div>
   </div></section>
 
   <section id="skills"><div class="wrap">
-    <h3>Technical Skills</h3>
-    <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript (basic)</span><span class="tag">Java (basic)</span></div>
-    <p class="sub">Professional Skills</p>
-    <div class="tags"><span class="tag">Quality Assurance</span><span class="tag">Critical Thinking</span><span class="tag">Time Management</span><span class="tag">Active Listening</span><span class="tag">Written Communication</span></div>
-    <p class="sub">Languages</p>
-    <div class="tags"><span class="tag">Bisaya</span><span class="tag">Tagalog</span><span class="tag">English</span></div>
+    <h3 class="title"><span>03</span> Skills</h3>
+    <div class="panel">
+      <div class="group"><h4>Technical Skills</h4>
+        <div class="tags"><span class="tag main">HTML</span><span class="tag main">CSS</span><span class="tag main">JavaScript (basic)</span><span class="tag main">Java (basic)</span></div></div>
+      <div class="group"><h4>Professional Skills</h4>
+        <div class="tags"><span class="tag">Quality Assurance</span><span class="tag">Critical Thinking</span><span class="tag">Time Management</span><span class="tag">Active Listening</span><span class="tag">Written Communication</span></div></div>
+      <div class="group" style="margin-bottom:0"><h4>Languages</h4>
+        <div class="tags"><span class="tag">Bisaya</span><span class="tag">Tagalog</span><span class="tag">English</span></div></div>
+    </div>
   </div></section>
 
   <section id="projects"><div class="wrap">
-    <h3>My Projects</h3>
+    <h3 class="title"><span>04</span> My Projects</h3>
     <div class="grid">
 
-      <!-- To use a real screenshot: save it as images/campus-canteen.png (same for the others). -->
+      <!-- To use a real screenshot, upload it to the images folder with the file name shown in each card. -->
       <article class="card">
         <div class="thumb"><div class="mock"><i></i><b></b><b></b><b></b></div><img src="images/campus-canteen.png" alt="Screenshot of the Campus Canteen website" onerror="this.remove()"></div>
         <div class="info">
+          <span class="num">PROJECT 01</span>
           <h4>Campus Canteen</h4>
           <p>A website for buying and reserving food at the school canteen.</p>
-          <div class="tags"><span class="tag">Web Application</span></div>
+          <div class="tags"><span class="tag main">Web Application</span></div>
         </div>
       </article>
 
       <article class="card">
         <div class="thumb"><div class="mock"><i></i><b></b><b></b><b></b></div><img src="images/extra.png" alt="Screenshot of the ExTra expense tracker website" onerror="this.remove()"></div>
         <div class="info">
+          <span class="num">PROJECT 02</span>
           <h4>ExTra</h4>
           <p>An expense tracker website that helps manage your income and expenses.</p>
-          <div class="tags"><span class="tag">Web Application</span></div>
+          <div class="tags"><span class="tag main">Web Application</span></div>
         </div>
       </article>
 
       <article class="card">
         <div class="thumb"><div class="mock"><i></i><b></b><b></b><b></b></div><img src="images/astra.png" alt="Screenshot of the AsTra school equipment reservation website" onerror="this.remove()"></div>
         <div class="info">
+          <span class="num">PROJECT 03</span>
           <h4>AsTra</h4>
           <p>A school website where you can reserve school equipment.</p>
-          <div class="tags"><span class="tag">Web Application</span></div>
+          <div class="tags"><span class="tag main">Web Application</span></div>
         </div>
       </article>
 
@@ -158,22 +175,16 @@
   </div></section>
 
   <section id="contact" class="contact"><div class="wrap">
-    <h3>Contact Me</h3>
-    <p>Email: <a href="mailto:ricazaseanferneil@gmail.com">ricazaseanferneil@gmail.com</a></p>
-    <p>Location: Liloan, Cebu, Philippines</p>
+    <h3 class="title"><span>05</span> Contact Me</h3>
+    <div class="panel">
+      <p>Let's work together. Send me an email:</p>
+      <a class="mail" href="mailto:ricazaseanferneil@gmail.com">ricazaseanferneil@gmail.com</a>
+      <p style="margin-top:14px">Liloan, Cebu, Philippines</p>
+    </div>
   </div></section>
 </main>
 
 <footer>Sean Ferneil G. Ricaza | Professional Portfolio</footer>
 
-<script>
-  var btn=document.getElementById('theme');
-  try{ if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');btn.textContent='Light mode';} }catch(e){}
-  btn.addEventListener('click',function(){
-    var d=document.body.classList.toggle('dark');
-    btn.textContent=d?'Light mode':'Dark mode';
-    try{localStorage.setItem('theme',d?'dark':'light');}catch(e){}
-  });
-</script>
 </body>
 </html>
